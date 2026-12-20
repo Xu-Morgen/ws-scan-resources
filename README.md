@@ -1,30 +1,36 @@
 # WS 识卡 · 公开资源
 
-[Android 社区版与源码](https://github.com/Xu-Morgen/ws-scan-android) · [一键离线包](https://github.com/Xu-Morgen/ws-scan-resources/releases/download/data-v1/ws-catalog-v1.zip) · [示例卡图](https://github.com/Xu-Morgen/ws-scan-resources/releases/download/data-v1/demo.webp) · [版本附件](https://github.com/Xu-Morgen/ws-scan-resources/releases/tag/data-v1)
+[**下载一体化离线包 ws-full-v2.zip**](https://github.com/Xu-Morgen/ws-scan-resources/releases/download/data-v2/ws-full-v2.zip)（1.90 GB） · [Android 社区版](https://github.com/Xu-Morgen/ws-scan-android/releases/latest) · [示例卡图](https://github.com/Xu-Morgen/ws-scan-resources/releases/download/data-v2/demo.webp)
 
-## 安装
+> **扫码建议**：v1.5.0 的识别引擎在本地 JVM（192 MiB 堆）测试 6 张 CPK 实拍时，只加载 CPK 首选命中 6/6，同时加载全部 149 份索引（含示例）时为 2/6。样本很小，不代表整体准确率。主要用来扫码时建议先按系列安装常用识别分片；整包适合离线查卡、看图和组卡。
 
-- **按需安装**：在社区版「资源 → 基础卡文包」搜索系列代号，点击系列下载安装。无需账号。检查更新时相同分片会被跳过。GitHub 附件的长文件名是 SHA-256，不需要手动挑选。
-- **整包导入**：下载上方 ws-catalog-v1.zip，在「资源 → 导入离线资源 ZIP」选择它。包内含下列数字索引及 DEMO 三种资源。已有更完整的同系列卡文时请使用按需安装，社区版会保护已有资料，整包遇到冲突将取消本次导入。
-- **体验识别**：分别安装 DEMO 的基础卡文、识别特征及离线卡图，或导入整包。把示例卡图保存到相册，选择「相册」测试，结果为 DEMO/EX-001。照片在本机处理。
+## 使用方法
 
-## data-v1 · 2026-12-20
+- **一次导入**：手机下载 ZIP，无需自行解压。在 WS 识卡社区版 v1.5.0 的「资源 → 导入离线资源 ZIP」选择该文件。建议下载前留出至少 5 GB 空间，导入时保持前台。完成后可以删除原 ZIP。整包包含默认词典，可能替换同名本地资源；不会导入收藏或卡组。
+- **按系列下载**：在「资源」中依次选择基础卡文、识别特征、离线卡图，搜索同一系列代码（例如 CPK）安装。资源源应为 `Xu-Morgen/ws-scan-resources`。长文件名是应用自动使用的校验值，无需手动逐一下载。
+- **已安装 data-v1**：无需重装 APK。旧版资源页“不含官方卡图或效果译文”的提示针对 data-v1；实际以在线清单为准。导入整包后 v1.5.0 不会记录各卡图分包的下载标记，图片已能查看时不必立即再点卡图“更新全部”。
 
-| 内容 | 公开范围 |
-| --- | --- |
-| WS 卡号与游戏数值 | 170 个非空系列，69,718 条系列内记录，跨系列去重 67,272 个卡号。可按卡号查询、收藏、组卡 |
-| WS 官方图片、卡名、效果、译文、视觉特征 | 不包含，不能凭卡号索引扫码识别或查效果 |
-| 循星之旅 · 原创示例 | 1 张，含卡文、插画和视觉特征；不是正式比赛用卡 |
+## data-v2 · 2026-12-20 快照
 
-非官方资料。编号和数值参考 [BottleNeko 公开系列查询](https://bottleneko.app/ws/series) 的本地快照，未逐卡向发行商核实。三个空系列不生成分片。系列数字标识用于兼容卡组，系列代码由实际卡号前缀生成，可能含多个前缀。只保留编号、稀有度、类型、颜色、等级、费用、攻击力和魂伤；未知类型置空，原始数值可能有异常。为兼容卡文格式，title 等于编号，jp 与 img 留空，factsOnly 为 true。数字索引不是图像识别特征。
+这是打包时已有资源的合集，**不是全部卡号都有图片、识别特征或中文翻译**。下表不计附带的 1 张 DEMO 示例卡。
 
-[0BSD](LICENSE) 适用于本仓库原创程序。原创示例允许在相同宽松条件下使用。对事实性编号和数值不主张专有权，不对其他主体的商标、图片、文本或数据库授予许可。问题或勘误请附卡号提交 Issue。
+| 项目 | 数量 |
+| --- | ---: |
+| 有卡文的系列 | 170 |
+| 系列内记录 / 不同卡号 | 69,718 / 67,272 |
+| 有中文效果的卡号（含模型翻译） | 44,389 |
+| 有识别特征及卡图的系列 | 148 |
+| 系列内特征 / 去重识别卡号 | 37,111 / 34,993 |
+| 离线卡图文件（按文件名去重） | 34,993 |
 
-## 校验
+来源：[BottleNeko WS 系列资料](https://bottleneko.app/ws/series)、本地补译及计算的识别特征。保留原有译者署名。非官方资料，翻译和识别可能有误，请以官方原文和裁定为准。卡图、卡文、翻译及商标的权利归各自权利人，**不适用代码的 0BSD 许可**。勘误或权利问题请通过 [Issues](https://github.com/Xu-Morgen/ws-scan-resources/issues) 联系，注明相关卡号。
 
-[sync.json](sync.json) 记录每个分片的标签、长度和散列。Python 3.11+ 标准库，无需访问个人服务：
+整包 SHA-256：`38cf7b19e8b1b034906563b898e5b987e796aa8638cbf93373a4fc8b68e40916`
 
-    gh release download data-v1 --repo Xu-Morgen/ws-scan-resources --pattern 'sync.json' --pattern '????????????????????????????????????????????????????????????????.zip' --dir data-v1
-    python facts.py verify data-v1
+## 分片和校验
 
-校验目录须仅含清单与 173 个哈希命名的 ZIP。工具从附件还原白名单字段，逐字节检查，拒绝未列文件。build 子命令需原始本地快照和经核对的示例输入，不会自动联网或批准新数据。散列保证一致性，不能替代独立签名。
+[正式版附件](https://github.com/Xu-Morgen/ws-scan-resources/releases/tag/data-v2) · [SHA256SUMS](SHA256SUMS) · [应用清单](sync.json)
+
+data-v2 发布 170 个基础包、148 个识别包、148 个卡图包和一体化 ZIP、sync.json、demo.webp。应用还会沿用 [data-v1](https://github.com/Xu-Morgen/ws-scan-resources/releases/tag/data-v1) 的三个 DEMO 分片。应用按 sync.json 的 tag 和 asset 定位文件，下载后核对长度及 SHA-256。整包需自行核对，可用 PowerShell 的 `Get-FileHash .\ws-full-v2.zip -Algorithm SHA256`。散列用于一致性校验，不是独立签名。
+
+[历史卡号与数值版说明](https://github.com/Xu-Morgen/ws-scan-resources/tree/data-v1) · [旧版小包](https://github.com/Xu-Morgen/ws-scan-resources/releases/download/data-v1/ws-catalog-v1.zip)。facts.py 仅用于 data-v1 的卡号与数值投影，不适用于图文包。原创程序和 DEMO 示例采用 [0BSD](LICENSE)。
