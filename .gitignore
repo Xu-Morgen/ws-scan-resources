@@ -1,0 +1,9 @@
+*.zip
+*.sqlite*
+*.db
+__pycache__/
+.env*
+*.p12
+*.key
+*.apk
+*.wsi
